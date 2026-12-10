@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MyPhone</title><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><meta name="color-scheme" content="light dark">
+<title>MyPhone | Christmas</title><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><meta name="color-scheme" content="light dark">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#e6e8ee;--fg:#111;--card:#fff;--line:#d9dbe1;--mut:#777;--blue:#0a84ff;--nbg:rgba(255,255,255,.86);--nfg:#111;--nmut:#6b6b70}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0d11;--fg:#eee;--card:#1c1d22;--line:#2d2e35;--mut:#999;--nbg:rgba(40,40,44,.82);--nfg:#f2f2f2;--nmut:#a3a3a8}}
@@ -832,7 +832,7 @@ function runFx(kind){if(SEASONS[kind])seasonal(kind);else if(FX[kind])moneyRain(
 function rainCheck(){const f=S.blog[0];if(f&&f.d>0&&/^Admin (airdrop|gift)/.test(f.l)&&f.ts>ls.g("mp_rain",0)){ls.s("mp_rain",f.ts);moneyRain(FX.money)}}
 const ban=u=>{const b=S.bans[u];return b&&(!b.until||b.until>Date.now())?b:null};
 async function modSync(u,on){const ac=await db.doc("accounts/"+u).get();if(!ac.exists)return;const id=ac.data().uid;on?await db.doc("mods/"+id).set({user:u,mute:true,del:true}):await db.doc("mods/"+id).delete()}
-const AK={info:{c:"#0a84ff",i:"ℹ️"},warn:{c:"#ff9f0a",i:"⚠️"},success:{c:"#30d158",i:"✅"},danger:{c:"#ff453a",i:"🚨"},money:{c:"#f0a800",i:"💰"},event:{c:"#bf5af2",i:"🎉"},update:{c:"#30c7c7",i:"🔧"}};
+const AK={info:{c:"#0a84ff",i:"ℹ️"},warn:{c:"#ff9f0a",i:"⚠️"},success:{c:"#30d158",i:"✅"},danger:{c:"#ff453a",i:"🚨"},money:{c:"#f0a800",i:"💰"},event:{c:"#bf5af2",i:"🎉"},update:{c:"#30c7c7",i:"🔧"}, christmas:{c:30c7c7, i:"🎅"};
 function annCard(a,opts){opts=opts||{};const k=AK[a.kind||"info"]||AK.info,close=opts.closable?` data-a="annx"`:"";
   return `<div class="inotif"${close}><div class="inico" style="background:${k.c}">${k.i}</div><div class="inbody"><div class="inn"><b style="color:${k.c}">${esc(a.title||a.kind[0].toUpperCase()+a.kind.slice(1))}</b><span class="int">${opts.closable?"✕":opts.when?ago(a.ts)+" ago":"now"}</span></div><div class="im" style="white-space:normal">${esc(a.text)}</div>${a.kind==="money"&&a.mult?`<div class="im" style="color:${k.c};font-weight:700;margin-top:2px">x${fm(a.mult)} earnings multiplier${opts.live?" — active now":""}</div>`:""}${a.pin?`<div class="int" style="margin-top:2px">📌 Pinned</div>`:""}</div></div>`}
 const annHtml=()=>{const a=S.ann;if(!a||!a.text||(!a.pin&&ls.g("mp_ann",0)===a.ts)||(a.exp&&a.exp<Date.now()))return "";return annCard(a,{closable:true,live:true})};
